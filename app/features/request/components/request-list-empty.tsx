@@ -1,5 +1,3 @@
-import React from "react";
-
 export default function RequestListEmpty() {
   return (
     <div className="flex h-full items-center justify-center">
