@@ -16,6 +16,10 @@ export const AUTH_API = {
     return api.get<AuthUser>(endpoints.auth.me);
   },
 
+  logout: (): Promise<void> => {
+    return api.post<void>(endpoints.auth.logout);
+  },
+
   refresh: (refreshToken: string): Promise<RefreshTokenResponse> => {
     return api.post<RefreshTokenResponse>(endpoints.auth.refresh, {
       refreshToken,

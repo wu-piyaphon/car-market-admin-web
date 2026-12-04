@@ -37,6 +37,11 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   };
 
   const logout = () => {
+    // Revokes the refresh token on the server. The request already carries the
+    // access token, so the local session can end without waiting for it.
+    if (tokenManager.getAccessToken()) {
+      AUTH_API.logout().catch(console.error);
+    }
     tokenManager.clearTokens();
     setUser(null);
   };
