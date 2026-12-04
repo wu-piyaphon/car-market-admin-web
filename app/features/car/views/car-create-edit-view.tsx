@@ -51,6 +51,7 @@ export default function CarCreateEditView({ carData, salesType }: Props) {
   const isEditMode = carData !== undefined;
 
   const [isLoading, setIsLoading] = useState(false);
+  const [hasMissingImages, setHasMissingImages] = useState(false);
 
   const { mutateAsync: createCar } = useCreateCarMutation();
   const { mutateAsync: updateCar } = useUpdateCarMutation();
@@ -185,6 +186,15 @@ export default function CarCreateEditView({ carData, salesType }: Props) {
 
         reset(prev => ({ ...prev, files }));
         setIsLoading(false);
+
+        // Saving replaces every image, so a partial load would drop the rest
+        const missing = carData.images.length - files.length;
+        setHasMissingImages(missing > 0);
+        if (missing > 0) {
+          toast.error("โหลดรูปภาพเดิมไม่ครบ", {
+            description: `โหลดไม่สำเร็จ ${missing} รูป กรุณารีเฟรชหน้าแล้วลองใหม่ก่อนบันทึก`,
+          });
+        }
       };
 
       loadFormImages();
@@ -338,6 +348,7 @@ export default function CarCreateEditView({ carData, salesType }: Props) {
                   size="lg"
                   type="submit"
                   loading={isSubmitting || isLoading}
+                  disabled={hasMissingImages}
                 >
                   {isEditMode ? "บันทึก" : "เพิ่มรถ"}
                 </Button>
