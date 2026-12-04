@@ -112,9 +112,8 @@ export default function CarCreateEditView({ carData, salesType }: Props) {
       const formData = new FormData();
       formData.append("typeId", data.typeId);
       formData.append("brandId", data.brandId);
-      if (data.categoryId) {
-        formData.append("categoryId", data.categoryId);
-      }
+      // Optional fields are always sent: an empty value clears the saved one
+      formData.append("categoryId", data.categoryId ?? "");
       formData.append("model", data.model);
       formData.append("subModel", data.subModel);
       formData.append("modelYear", data.modelYear.toString());
@@ -122,13 +121,9 @@ export default function CarCreateEditView({ carData, salesType }: Props) {
       formData.append("color", data.color);
       formData.append("engineType", data.engineType);
       formData.append("engineCapacity", data.engineCapacity.toString());
-      if (data.mileage) {
-        formData.append("mileage", data.mileage);
-      }
+      formData.append("mileage", data.mileage ?? "");
       formData.append("price", data.price);
-      if (data.originalLicensePlate) {
-        formData.append("originalLicensePlate", data.originalLicensePlate);
-      }
+      formData.append("originalLicensePlate", data.originalLicensePlate ?? "");
       formData.append("currentLicensePlate", data.currentLicensePlate);
 
       compressedFiles.forEach(file => {

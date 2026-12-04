@@ -7,7 +7,7 @@ export const useCreateCarMutation = () =>
   useMutation({
     mutationFn: (data: FormData) => CAR_API.create(data),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: [CAR_KEYS.list] });
+      queryClient.invalidateQueries({ queryKey: CAR_KEYS.list });
     },
   });
 
@@ -15,8 +15,9 @@ export const useUpdateCarMutation = () =>
   useMutation({
     mutationFn: ({ id, payload }: { id: string; payload: FormData }) =>
       CAR_API.update(id, payload),
-    onSuccess: (_, { id }) => {
-      queryClient.invalidateQueries({ queryKey: [CAR_KEYS.detail(id)] });
+    // Detail keys sit under the list key, so this refreshes both
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: CAR_KEYS.list });
     },
   });
 
@@ -42,7 +43,7 @@ export const useDeleteCarMutation = () => {
   return useMutation({
     mutationFn: (id: string) => CAR_API.delete(id),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: [CAR_KEYS.list] });
+      queryClient.invalidateQueries({ queryKey: CAR_KEYS.list });
     },
   });
 };
