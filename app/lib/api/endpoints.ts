@@ -3,6 +3,7 @@ export const endpoints = {
     login: "/auth/sign-in",
     refresh: "/auth/refresh",
     me: "/auth/me",
+    logout: "/auth/sign-out",
   },
   car: {
     list: "/cars",
