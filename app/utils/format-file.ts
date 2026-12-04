@@ -47,6 +47,10 @@ export async function formatImageUrlsToFiles(
     })();
 
     fetchCache.set(url, fetchPromise);
+    // A failed download must not be cached, or a refresh could never recover it
+    fetchPromise.then(blob => {
+      if (!blob) fetchCache.delete(url);
+    });
     return fetchPromise;
   };
 
